@@ -55,11 +55,11 @@ add_url(){
         then
             echo "Ya fue añadida esa url"  
             return 1
+
         fi
     done
 
     url_list+=("$new_value") 
-
 }
 
 #Muestra las URLs seleccionadas
@@ -168,10 +168,9 @@ do
     url_selected url_list
 
     read -p "Coloca el url: " url_option
+    echo "$url_option"
 
-    url_selected url_list
-
-    if (( url_option == "0" ))
+    if [[ "$url_option" == "0" ]]
     then
         break
     fi
@@ -183,5 +182,5 @@ done
 ext_search_void ext_search ext_list
 url_search_void url_search url_list
 
-wget -r -np -nc -nd --show-progress -A $ext_search $url_search 2>/dev/null
+wget -r -np -nc -nH --show-progress -l 2 --cut-dirs=1 -A $ext_search $url_search 2>/dev/null
 
