@@ -182,5 +182,5 @@ done
 ext_search_void ext_search ext_list
 url_search_void url_search url_list
 
-wget -r -np -nc -nH --show-progress -l 2 --cut-dirs=1 -A $ext_search $url_search 2>/dev/null
+wget -r -nc -nH --show-progress -l 2 --cut-dirs=1 -A $ext_search $url_search 2>/dev/null
 
